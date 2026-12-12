@@ -1,20 +1,71 @@
-<<<<<<< HEAD
-# React + Vite
+# Watchlist Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie discovery app built with React. Browse popular movies, search the TMDB catalog, and see the most searched movies ranked with Appwrite.
 
-Currently, two official plugins are available:
+**Live app:** [watchlist-movie-app-alpha.vercel.app](https://watchlist-movie-app-alpha.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Browse popular movies from TMDB.
+- Search for movies by title.
+- Track search counts in an Appwrite database.
+- Show the five most searched movies.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- Tailwind CSS
+- Appwrite
+- The Movie Database (TMDB) API
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# watchlist-movie-app
->>>>>>> bb428c76c538a3bb96265de623bc01518b2b5450
+## Run locally
+
+1. Clone the repository and install its dependencies:
+
+   ```sh
+   git clone https://github.com/literally-kafui/watchlist-movie-app.git
+   cd watchlist-movie-app
+   npm install
+   ```
+
+2. Create a `.env.local` file in the project root with your own credentials:
+
+   ```env
+   VITE_TMDB_API_KEY=your_tmdb_api_key
+   VITE_APPWRITE_ENDPOINT=https://YOUR_REGION.cloud.appwrite.io/v1
+   VITE_APPWRITE_PROJECT_ID=your_appwrite_project_id
+   VITE_APPWRITE_DATABASE_ID=your_appwrite_database_id
+   VITE_APPWRITE_COLLECTION_ID=your_appwrite_collection_id
+   ```
+
+3. Start the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+## Appwrite collection fields
+
+The Appwrite collection should include these attributes:
+
+| Attribute | Type | Purpose |
+| --- | --- | --- |
+| `searchTerm` | String | Search phrase used to find the movie |
+| `count` | Integer | Number of times the search was recorded |
+| `movie_id` | Integer | TMDB movie ID saved for the search |
+| `poster_url` | String | URL for the movie poster |
+
+The app's Appwrite project needs permissions that allow the client to read and write these documents.
+
+## Deploy to Vercel
+
+The app is deployed on Vercel. From the project root, deploy future changes with:
+
+```sh
+vercel deploy --prod
+```
+
+Vercel builds the app with `npm run build` and serves the `dist` directory. Keep the five environment variables above set in the Vercel project's Production environment before deploying.
+
+The `.env.local` file is ignored by Git. Keep credentials out of committed files. Variables prefixed with `VITE_` are included in client-side code, so use only credentials intended for browser use and configure provider-side restrictions where available.
